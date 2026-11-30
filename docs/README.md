@@ -1,5 +1,11 @@
 ﻿# Lab Architecture & Resource Plan
 
+## Host Environment
+- **OS:** Windows 11
+- **CPU:** 6 cores / 12 threads
+- **RAM:** 16 GB
+- **Hypervisor:** VMware Workstation Pro
+
 ## Virtual Machines
 | VM | OS | Role | RAM | vCPU | Disk (Thin) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -8,7 +14,6 @@
 | **Attacker (On-Demand)** | Kali Linux | Generates brute-force, port-scan, and payload traffic during testing | 2 GB | 2 | 40 GB |
 
 ## Network Design
-- **Hypervisor:** VMware Workstation Pro
 - **Adapter Mode:** NAT (`VMnet8`) for all VMs
 - **Access:** Splunk Web UI accessed from the host browser at `http://<splunk-ip>:8000`
 
