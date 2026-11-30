@@ -1,0 +1,31 @@
+﻿# Secrets and licenses
+*.pem
+*.key
+*.license
+*.lic
+*password*
+.env
+passwd
+splunk.secret
+
+# Raw logs and captures
+*.log
+*.evtx
+*.pcap
+*.pcapng
+
+# VM images and installers
+*.ova
+*.vmdk
+*.vdi
+*.vhdx
+*.qcow2
+*.iso
+*.msi
+*.deb
+*.rpm
+*.tgz
+
+# Windows OS clutter
+Thumbs.db
+desktop.ini
