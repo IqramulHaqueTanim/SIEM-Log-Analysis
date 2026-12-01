@@ -9,8 +9,8 @@
 ## Virtual Machines
 | VM | OS | Role | RAM | vCPU | Disk (Thin) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **SIEM Server** | Ubuntu Server 24.04 LTS (No GUI) | Splunk Enterprise Indexer/Search Head + Linux Syslog & UFW Firewall source | 4 GB | 2 | 40 GB |
-| **Windows Target** | Windows 10/11 Enterprise Eval | Endpoint generating Windows Security, Sysmon, and Windows Firewall logs | 4 GB | 2 | 50 GB |
+| **SIEM Server** | Ubuntu Server 26.04.1 LTS (No GUI) | Splunk Enterprise Indexer/Search Head + Linux Syslog & UFW Firewall source | 4 GB | 2 | 40 GB |
+| **Windows Target** | Windows 11 Enterprise LTSC | Endpoint generating Windows Security, Sysmon, and Windows Firewall logs | 4 GB | 2 | 64 GB |
 | **Attacker (On-Demand)** | Kali Linux | Generates brute-force, port-scan, and payload traffic during testing | 2 GB | 2 | 40 GB |
 
 ## Network Design
