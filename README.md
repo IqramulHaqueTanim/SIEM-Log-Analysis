@@ -12,6 +12,19 @@ A home SIEM lab built with Splunk Enterprise to practice log ingestion, detectio
 | `DESKTOP-56N78RC` (Windows Target) | Windows 11 | `192.168.236.31` | Splunk Universal Forwarder, Security Event Logs, Sysmon XML (`index=windows`) |
 | Kali Linux (Attacker) | Kali Linux | `192.168.236.128` | Network reconnaissance and SSH brute-force simulation |
 
+```mermaid
+flowchart LR
+    subgraph LAB["VMware NAT network 192.168.236.0/24"]
+        K["Kali attacker<br/>192.168.236.128"]
+        W["Windows 11 target (.31)<br/>Sysmon + Universal Forwarder"]
+        S["Ubuntu siem-server (.30)<br/>Splunk Enterprise + UFW logs"]
+    end
+    A["5 scheduled alerts<br/>SOC-01 to SOC-05"]
+    K -- "port scan, SSH brute force" --> S
+    W -- "9997/tcp" --> S
+    S --> A
+```
+
 ## Detection Rules
 
 All five rules are configured as scheduled alerts in Splunk Enterprise (`*/5 * * * *`) and validated against live lab simulations. See [detections/README.md](detections/README.md) for the full SPL queries and evidence screenshots.
@@ -25,6 +38,8 @@ All five rules are configured as scheduled alerts in Splunk Enterprise (`*/5 * *
 | `SOC-05` | Suspicious Scheduled Task Persistence | `T1053.005` | High | `index=windows` (Sysmon Event ID 1) |
 
 ![Triggered Alerts](images/triggered-alerts.png)
+
+*Note: Scheduled alerting requires Splunk Enterprise (60-day trial); Splunk Free does not support alerting.*
 
 ## Key Highlights
 - **Raw Sysmon XML Parsing:** Deployed without the Sysmon Technical Add-on, using inline `rex` extractions in SPL to parse `Image`, `CommandLine`, `ParentImage`, and `User` from raw XML events.
