@@ -4,7 +4,7 @@
 - **Incident ID:** INC-01
 - **Date:** 2026-12-02
 - **Severity:** High
-- **Status:** Contained / Closed (Lab Simulation)
+- **Status:** Closed (Lab Simulation)
 - **Affected Host:** `siem-server` (Ubuntu Server, `192.168.236.30`)
 - **Source IP:** `192.168.236.128` (Kali Linux)
 - **Triggered Alerts:** `SOC-01: Network Port Scan Detected`, `SOC-02: SSH Brute-Force Attempt`
@@ -28,12 +28,12 @@ Splunk Enterprise triggered two sequential alerts targeting `siem-server` (`192.
 
 ![SOC-02 SSH Brute-Force](../images/detection-02-ssh-bruteforce.png)
 
-## Timeline
-| Time | Event | Source |
+### Timeline
+| Time (UTC) | Event | Source |
 | :--- | :--- | :--- |
 | Prior to SSH attempts | Port scan blocked across 9 unique ports (`SOC-01`) | `ufw` (`index=firewall`) |
 | `2026-12-02 01:39:51` | First failed SSH login for `fakeadmin` (`SOC-02`) | `/var/log/auth.log` (`index=linux`) |
-| `2026-12-02 1:40:09` | 7th failed SSH login for `fakeadmin` (`SOC-02`) | `/var/log/auth.log` (`index=linux`) |
+| `2026-12-02 01:40:09` | 7th failed SSH login for `fakeadmin` (`SOC-02`) | `/var/log/auth.log` (`index=linux`) |
 ## 4. Indicators of Compromise (IOCs)
 | Type | Value | Context |
 | :--- | :--- | :--- |
