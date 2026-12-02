@@ -8,7 +8,6 @@
 - **Affected Host:** `DESKTOP-56N78RC` (Windows 11, `192.168.236.31`)
 - **Compromised / Actor Account:** `DESKTOP-56N78RC\target`
 - **Triggered Alerts:** `SOC-03: Encoded PowerShell Execution`, `SOC-04: Unauthorized Local Admin Creation`, `SOC-05: Suspicious Scheduled Task Persistence`
-- **Status:** Closed (Lab Simulation)
 - **Disposition:** True Positive (Lab Simulation)
 
 ## 2. Executive Overview
@@ -25,7 +24,7 @@ Splunk Enterprise triggered three high-severity endpoint alerts on `DESKTOP-56N7
 
 ### Phase 2: Account Creation and Privilege Escalation (`SOC-04`)
 - **Log Source:** `index=windows`, `sourcetype="WinEventLog:Security"` (`EventCode 4720`, `4732`)
-- **Observation:** Actor `target` created the local account `backdoor_test` (`EventCode 4720`) and immediately added it to the local `Administrators` group (`EventCode 4732`).
+- **Observation:** Actor `target` created the local account `backdoor_test` (`EventCode 4720`), followed 134 ms later by a `4732` `Administrators` group addition (logged with `-` in the `target_account` field).
 
 ![SOC-04 Local Admin Creation](../images/detection-04-local-admin-creation.png)
 
@@ -36,13 +35,13 @@ Splunk Enterprise triggered three high-severity endpoint alerts on `DESKTOP-56N7
 
 ![SOC-05 Scheduled Task](../images/detection-05-scheduled-task.png)
 
-## Timeline
+### Timeline
 | Time (UTC) | Event | Source |
 | :--- | :--- | :--- |
-| `01:45:55` | Encoded PowerShell launched (`SOC-03`) | Sysmon Event ID 1 |
-| `01:47:06.204` | Local user `backdoor_test` created (`4720`) | Windows Security |
-| `01:47:06.338` | Added to `Administrators` group (`4732`), 134 ms later | Windows Security |
-| `01:47:22` | Scheduled task `SysUpdateCheck` created (`SOC-05`) | Sysmon Event ID 1 |
+| `2026-12-02 01:45:55` | Encoded PowerShell launched (`SOC-03`) | Sysmon Event ID 1 |
+| `2026-12-02 01:47:06.204` | Local user `backdoor_test` created (`4720`) | Windows Security |
+| `2026-12-02 01:47:06.338` | Added to `Administrators` group (`4732`), 134 ms later | Windows Security |
+| `2026-12-02 01:47:22` | Scheduled task `SysUpdateCheck` created (`SOC-05`) | Sysmon Event ID 1 |
 
 ## 4. Indicators of Compromise (IOCs)
 | Type | Value | Context |
@@ -52,7 +51,7 @@ Splunk Enterprise triggered three high-severity endpoint alerts on `DESKTOP-56N7
 | Rogue Local User | `backdoor_test` | Unauthorized account added to `Administrators` |
 | Scheduled Task | `SysUpdateCheck` | Logon-triggered persistence task (`cmd.exe /c whoami`) |
 | Process Chain | `powershell.exe` -> `schtasks.exe` | Suspicious parent-child execution |
-| Encoded Payload | `<PASTE_BASE64_FROM_SCREENSHOT>` | Base64 UTF-16LE for `Write-Output "SIEM_TEST_PAYLOAD"` |
+| Encoded Payload | `VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAFMASQBFAE0AXwBUAEUAUwBUAF8AUABBAFkATABPAEEARAAiAA==` | Base64 UTF-16LE for `Write-Output "SIEM_TEST_PAYLOAD"` |
 
 ## 5. MITRE ATT&CK Mapping
 | Tactic | Technique | ID |
