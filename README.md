@@ -1,22 +1,44 @@
-# SIEM Log Analysis & Alert Tuning
+# SIEM Log Analysis and Alert Tuning
 
-A home SIEM lab built with Splunk to practice log analysis, detection engineering, and alert tuning.
+A home SIEM lab built with Splunk Enterprise to practice log ingestion, detection engineering, alert tuning, and Tier 1 SOC incident triage across Linux and Windows endpoints.
 
-**Status:** In progress
+**Status:** Completed
 
-## Goals
-- Ingest Windows Event Logs, Linux syslog, and firewall logs
-- Write and test at least five detection rules
-- Tune alerts to reduce noise and document the results
-- Triage one alert end to end
+## Lab Architecture
+
+| Hostname / Role | OS | IP Address | Function / Log Sources |
+| :--- | :--- | :--- | :--- |
+| `siem-server` (SIEM & Linux Target) | Ubuntu Server | `192.168.236.30` | Splunk Enterprise, `/var/log/auth.log` (`index=linux`), UFW (`index=firewall`) |
+| `DESKTOP-56N78RC` (Windows Target) | Windows 11 | `192.168.236.31` | Splunk Universal Forwarder, Security Event Logs, Sysmon XML (`index=windows`) |
+| Kali Linux (Attacker) | Kali Linux | `192.168.236.128` | Network reconnaissance and SSH brute-force simulation |
+
+## Detection Rules
+
+All five rules are configured as scheduled alerts in Splunk Enterprise (`*/5 * * * *`) and validated against live lab simulations. See [detections/README.md](detections/README.md) for the full SPL queries and evidence screenshots.
+
+| Rule ID | Alert Name | MITRE ATT&CK | Severity | Index / Source |
+| :--- | :--- | :--- | :--- | :--- |
+| `SOC-01` | Network Port Scan Detected | `T1046` | Medium | `index=firewall` (`ufw`) |
+| `SOC-02` | SSH Brute-Force Attempt | `T1110.001` | High | `index=linux` (`linux_secure`) |
+| `SOC-03` | Encoded PowerShell Execution | `T1059.001` | High | `index=windows` (Sysmon Event ID 1) |
+| `SOC-04` | Unauthorized Local Admin Creation | `T1136.001` / `T1098` | High | `index=windows` (Security 4720, 4732) |
+| `SOC-05` | Suspicious Scheduled Task Persistence | `T1053.005` | High | `index=windows` (Sysmon Event ID 1) |
+
+![Triggered Alerts](images/triggered-alerts.png)
+
+## Key Highlights
+- **Raw Sysmon XML Parsing:** Deployed without the Sysmon Technical Add-on, using inline `rex` extractions in SPL to parse `Image`, `CommandLine`, `ParentImage`, and `User` from raw XML events.
+- **False-Positive Tuning:** Tuned `SOC-04` by scoping `EventCode=4732` to the `Administrators` group, splitting multi-value `Account_Name` fields with `mvindex()`, and filtering out machine accounts (`%$`), cutting alert noise from 11 events to 2 (81.8% reduction).
+- **Alert Correlation and Triage:** Correlated all five triggered alerts into two end-to-end SOC incident reports covering network/Linux brute-force ([INC-01](reports/incident-01-linux-recon-bruteforce.md)) and Windows post-exploitation persistence ([INC-02](reports/incident-02-windows-persistence.md)).
 
 ## Repository Structure
+
 | Folder | Contents |
-|---|---|
-| `docs/` | Architecture and setup notes |
-| `configs/` | Sanitized Splunk, Sysmon, and firewall configurations |
-| `detections/` | SPL detection rules and documentation |
-| `tests/` | Test steps and sample logs |
-| `tuning/` | Alert tuning records |
-| `reports/` | Triage reports |
-| `images/` | Diagrams and screenshots |
+| :--- | :--- |
+| [`docs/`](docs/) | Architecture and lab setup notes |
+| [`configs/`](configs/) | Sanitized Splunk, Sysmon, and firewall configurations |
+| [`detections/`](detections/) | Five SPL detection rules, alert settings, and screenshots |
+| [`tests/`](tests/) | Attack simulation commands used to validate each rule |
+| [`tuning/`](tuning/) | Before/after false-positive tuning case study for `SOC-04` |
+| [`reports/`](reports/) | Tier 1 SOC incident reports (`INC-01` and `INC-02`) |
+| [`images/`](images/) | Splunk detection, tuning, and triggered alert screenshots |
