@@ -1,4 +1,4 @@
-﻿# Splunk Configuration
+# Splunk Configuration
 
 ## Indexes
 | Index | Purpose |

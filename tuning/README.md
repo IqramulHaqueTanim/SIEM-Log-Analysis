@@ -1,1 +1,1 @@
-﻿Alert tuning changes, reasons, and before/after results.
+Alert tuning changes, reasons, and before/after results.

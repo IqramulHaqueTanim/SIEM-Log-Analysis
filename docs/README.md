@@ -1,4 +1,4 @@
-﻿# Lab Architecture & Resource Plan
+# Lab Architecture & Resource Plan
 
 ## Host Environment
 - **OS:** Windows 11

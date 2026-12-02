@@ -1,4 +1,4 @@
-﻿# Sysmon Configuration
+# Sysmon Configuration
 
 - **Config baseline:** SwiftOnSecurity `sysmon-config` (`sysmonconfig-export.xml`), chosen to capture high-value endpoint telemetry (process creation, network connections, registry/file changes) while filtering out benign OS noise.
 - **Install command:** `Sysmon64.exe -accepteula -i sysmonconfig-export.xml`

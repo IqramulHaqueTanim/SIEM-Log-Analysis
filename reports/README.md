@@ -1,1 +1,1 @@
-﻿Alert triage reports.
+Alert triage reports.

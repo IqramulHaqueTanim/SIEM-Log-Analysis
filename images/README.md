@@ -1,1 +1,1 @@
-﻿Diagrams and screenshots.
+Diagrams and screenshots.

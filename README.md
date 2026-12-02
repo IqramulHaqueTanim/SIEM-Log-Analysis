@@ -1,4 +1,4 @@
-﻿# SIEM Log Analysis & Alert Tuning
+# SIEM Log Analysis & Alert Tuning
 
 A home SIEM lab built with Splunk to practice log analysis, detection engineering, and alert tuning.
 

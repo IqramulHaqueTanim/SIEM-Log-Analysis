@@ -1,4 +1,4 @@
-﻿# Firewall Logging Configuration
+# Firewall Logging Configuration
 
 ## Ubuntu Server (UFW)
 - **Allowed ports:** `22/tcp` (SSH), `8000/tcp` (Splunk Web), `9997/tcp` (Splunk Receiving)

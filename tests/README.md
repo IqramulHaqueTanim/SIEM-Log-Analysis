@@ -1,1 +1,1 @@
-﻿Safe test steps and sanitized sample logs.
+Safe test steps and sanitized sample logs.
