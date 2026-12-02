@@ -4,7 +4,7 @@
 - **Incident ID:** INC-02
 - **Date:** 2026-12-02
 - **Severity:** High
-- **Status:** Contained / Closed (Lab Simulation)
+- **Status:** Closed (Lab Simulation)
 - **Affected Host:** `DESKTOP-56N78RC` (Windows 11, `192.168.236.31`)
 - **Compromised / Actor Account:** `DESKTOP-56N78RC\target`
 - **Triggered Alerts:** `SOC-03: Encoded PowerShell Execution`, `SOC-04: Unauthorized Local Admin Creation`, `SOC-05: Suspicious Scheduled Task Persistence`
