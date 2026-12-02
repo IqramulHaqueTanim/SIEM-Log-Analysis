@@ -43,7 +43,7 @@ All five rules are configured as scheduled alerts in Splunk Enterprise (`*/5 * *
 
 ## Key Highlights
 - **Raw Sysmon XML Parsing:** Deployed without the Sysmon Technical Add-on, using inline `rex` extractions in SPL to parse `Image`, `CommandLine`, `ParentImage`, and `User` from raw XML events.
-- **False-Positive Tuning:** Tuned `SOC-04` by scoping `EventCode=4732` to the `Administrators` group, splitting multi-value `Account_Name` fields with `mvindex()`, and filtering out machine accounts (`%$`), cutting alert noise from 11 events to 2 (81.8% reduction).
+- **False-Positive Tuning:** Tuned `SOC-04` by scoping `EventCode=4732` to the `Administrators` group, splitting multi-value `Account_Name` fields with `mvindex()`, and filtering out machine accounts (`%$`), cutting alert volume from 11 events to 2 (81.8% fewer alerts; all 9 false positives removed).
 - **Alert Correlation and Triage:** Correlated all five triggered alerts into two end-to-end SOC incident reports covering network/Linux brute-force ([INC-01](reports/incident-01-linux-recon-bruteforce.md)) and Windows post-exploitation persistence ([INC-02](reports/incident-02-windows-persistence.md)).
 
 ## Repository Structure
