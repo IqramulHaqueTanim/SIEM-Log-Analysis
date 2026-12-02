@@ -73,3 +73,10 @@ index=windows sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" "
 | table _time, host, User, ParentImage, CommandLine
 ```
 ![SOC-05 Detection](../images/detection-05-scheduled-task.png)
+
+## Limitations and Future Work
+- **SOC-01 (Port Scan):** UFW applies built-in log rate limiting by default, which can cap the number of logged blocked packets during fast scans.
+- **SOC-02 (SSH Brute-Force):** The rule tracks failed logins only and does not correlate them with a subsequent `Accepted password` event from the same IP.
+- **SOC-03 (Encoded PowerShell):** Currently matches `powershell.exe` with `-EncodedCommand`, `-enc`, and `-e`. It does not yet cover PowerShell 7 (`pwsh.exe`) or shorthand flags like `-ec`.
+- **SOC-04 (Local Admin Creation):** EventCode `4732` logs the member SID rather than the username in some raw views, so correlating it with `4720` or resolving the SID improves triage speed.
+- **Alert Throttling:** Scheduled alerts currently run every 5 minutes over a 24-hour window without suppression/throttling, which would cause repeat firing in a production environment.
