@@ -31,7 +31,7 @@ Splunk Enterprise triggered two sequential alerts targeting `siem-server` (`192.
 ### Timeline
 | Time (UTC) | Event | Source |
 | :--- | :--- | :--- |
-| Prior to SSH attempts | Port scan blocked across 9 unique ports (`SOC-01`) | `ufw` (`index=firewall`) |
+| `2026-12-02 01:36:36` | Port scan blocked across 9 unique ports (`SOC-01`) | `ufw` (`index=firewall`) |
 | `2026-12-02 01:39:51` | First failed SSH login for `fakeadmin` (`SOC-02`) | `/var/log/auth.log` (`index=linux`) |
 | `2026-12-02 01:40:09` | 7th failed SSH login for `fakeadmin` (`SOC-02`) | `/var/log/auth.log` (`index=linux`) |
 ## 4. Indicators of Compromise (IOCs)
