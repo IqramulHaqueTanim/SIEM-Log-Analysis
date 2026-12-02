@@ -1,4 +1,4 @@
-# Splunk Configuration
+﻿# Splunk Configuration
 
 ## Indexes
 | Index | Purpose |
@@ -12,6 +12,7 @@
 - **Receiving Port:** `9997/tcp` (enabled on the Ubuntu Splunk Indexer for the Windows Universal Forwarder)
 
 ## Configuration Files
+- `indexes.conf`: Custom index definitions for `windows`, `linux`, and `firewall`.
 - `ubuntu-inputs.conf`: Sanitized copy of `/opt/splunk/etc/system/local/inputs.conf` on the Ubuntu SIEM server.
 - `windows-inputs.conf`: Sanitized copy of `C:\Program Files\SplunkUniversalForwarder\etc\system\local\inputs.conf` on the Windows 11 target.
 
