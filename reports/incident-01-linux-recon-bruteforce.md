@@ -8,6 +8,8 @@
 - **Affected Host:** `siem-server` (Ubuntu Server, `192.168.236.30`)
 - **Source IP:** `192.168.236.128` (Kali Linux)
 - **Triggered Alerts:** `SOC-01: Network Port Scan Detected`, `SOC-02: SSH Brute-Force Attempt`
+- **Status:** Closed (Lab Simulation)
+- **Disposition:** True Positive (Lab Simulation)
 
 ## 2. Executive Overview
 Splunk Enterprise triggered two sequential alerts targeting `siem-server` (`192.168.236.30`) from a single internal source IP (`192.168.236.128`). First, UFW firewall logs (`index=firewall`) recorded blocked connection attempts across 9 unique destination ports, indicating active port scanning. Shortly after, Linux authentication logs (`index=linux`, `/var/log/auth.log`) recorded 7 failed SSH password attempts against the non-existent user `fakeadmin` within an 18-second window. No successful authentication occurred.
@@ -44,3 +46,4 @@ Splunk Enterprise triggered two sequential alerts targeting `siem-server` (`192.
 2. **Verify No Unauthorized Access:** Audit `/var/log/auth.log` for any `Accepted password` or `Accepted publickey` entries from `192.168.236.128`.
 3. **Harden SSH Configuration:** Disable password authentication (`PasswordAuthentication no`) in `/etc/ssh/sshd_config` and enforce SSH key-based login.
 4. **Deploy Rate Limiting:** Configure `fail2ban` or UFW `limit` rules on port 22 to automatically ban repeated failed SSH attempts.
+
