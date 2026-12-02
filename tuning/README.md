@@ -33,6 +33,6 @@ index=windows sourcetype="WinEventLog:Security" (EventCode=4720 OR (EventCode=47
 
 ### Result
 - Total rows dropped from 11 to 2 (81.8% false-positive reduction).
-- Both simulated attack events remained visible: `target` creating `backdoor_test` (`4720`) and adding it to `Administrators` (`4732`).
+- Both simulated attack events remained visible: `target` creating `backdoor_test` (`4720`), followed 134 ms later by a 4732 Administrators group addition.
 
 ![After Tuning](../images/detection-04-local-admin-creation.png)
